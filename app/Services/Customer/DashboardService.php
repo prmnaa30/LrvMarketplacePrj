@@ -33,7 +33,7 @@ class DashboardService
     public function getRecentOrders(int $limit = 5)
     {
         return Order::where('user_id', Auth::id())
-            ->with(['items.product.vendor'])
+            ->with(['orderItems.product.vendor'])
             ->latest()
             ->take($limit)
             ->get();

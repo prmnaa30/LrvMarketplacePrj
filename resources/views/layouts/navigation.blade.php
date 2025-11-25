@@ -45,8 +45,11 @@
                             <x-nav-link :href="route('my-orders.index')" :active="request()->routeIs('my-orders.index')">
                                 {{ __('My Orders') }}
                             </x-nav-link>
-                            <x-nav-link :href="route('my-orders.index')" :active="request()->routeIs('my-orders.index')">
+                            <x-nav-link :href="route('wishlist.index')" :active="request()->routeIs('wishlist.index')">
                                 {{ __('My Wishlist') }}
+                            </x-nav-link>
+                            <x-nav-link :href="route('cart.index')" :active="request()->routeIs('cart.index')">
+                                {{ __('My Cart') }}
                             </x-nav-link>
                             
                         @endif

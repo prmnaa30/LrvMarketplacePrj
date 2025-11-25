@@ -2,7 +2,7 @@
     <div class="container mx-auto px-4 mt-10">
         <h1 class="text-3xl font-bold mb-6">Shopping Cart</h1>
 
-        @if ($cart->items->count() > 0)
+        @if ($cart->cartItems->count() > 0)
             <div class="flex flex-col md:flex-row gap-6">
 
                 <div class="md:w-3/4 bg-white rounded-lg shadow overflow-hidden">
@@ -16,7 +16,7 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
-                            @foreach ($cart->items as $item)
+                            @foreach ($cart->cartItems as $item)
                                 <tr>
                                     <td class="px-6 py-4">
                                         <div class="flex items-center">

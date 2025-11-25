@@ -61,6 +61,7 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->group(function
     Route::get('/my-orders/{id}', [OrderController::class, 'show'])->name('my-orders.show');
     Route::post('/my-orders/{order}/complete', [OrderController::class, 'complete'])->name('my-orders.complete');
 
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
     Route::post('/wishlist/{product}', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
 });
 

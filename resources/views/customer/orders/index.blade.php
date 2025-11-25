@@ -22,7 +22,7 @@
                                         d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
                                     </path>
                                 </svg>
-                                {{ $order->items->first()->product->vendor->store_name }}
+                                {{ $order->orderItems->first()->product->vendor->store_name }}
                             </span>
                         </div>
 
@@ -34,7 +34,7 @@
                     <div class="p-6">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
                             <div class="flex-1 space-y-3">
-                                @foreach ($order->items->take(2) as $item)
+                                @foreach ($order->orderItems->take(2) as $item)
                                     <div class="flex items-center gap-4">
                                         <div class="w-12 h-12 bg-gray-200 rounded"></div>
                                         <div>
@@ -45,8 +45,8 @@
                                     </div>
                                 @endforeach
 
-                                @if ($order->items->count() > 2)
-                                    <p class="text-xs text-gray-500 italic ml-16">+ {{ $order->items->count() - 2 }}
+                                @if ($order->orderItems->count() > 2)
+                                    <p class="text-xs text-gray-500 italic ml-16">+ {{ $order->orderItems->count() - 2 }}
                                         other items</p>
                                 @endif
                             </div>

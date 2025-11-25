@@ -24,7 +24,7 @@ class CartService
         $product = Product::findOrFail($productId);
 
         if ($product->stock < $quantity) {
-            throw new \Exception("Stok tidak mencukupi. Tersisa: {$product->stock}");
+            throw new \Exception("Insufficient stock. Remaining: {$product->stock}");
         }
 
         $item = $cart->cartItems()->where('product_id', $productId)->first();
@@ -77,6 +77,6 @@ class CartService
     public function getCartTotal()
     {
         $cart = $this->getUserCart();
-        return $cart->items->sum(fn($item) => $item->product->price * $item->quantity);
+        return $cart->cartItems->sum(fn($item) => $item->product->price * $item->quantity);
     }
 }
